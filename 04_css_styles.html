@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>CSS Styles: Inline, Internal, External</title>
+  <style>
+    /* Internal stylesheet */
+    .internal-box { border: 2px solid #3366cc; padding: 10px; margin: 8px; background: #eef; }
+    .external-example { color: #006600; } /* pretend external file would contain similar rules */
+  </style>
+  <!-- External styles would be linked like:
+       <link rel="stylesheet" href="styles_external.css"> 
+       (styles_external.css would live alongside this file) -->
+</head>
+<body>
+  <div class="internal-box">This box is styled using internal CSS (in &lt;style&gt;).</div>
+  <p style="color: red; font-weight: bold;">This paragraph uses inline styling (style attribute).</p>
+  <p class="external-example">This paragraph demonstrates the external-style concept (rule shown inline).</p>
+</body>
+</html>

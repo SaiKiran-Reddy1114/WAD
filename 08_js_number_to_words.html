@@ -1,0 +1,29 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Number to Words (0-999)</title></head>
+<body>
+  <h2>Number to Words</h2>
+  <input id="num" placeholder="0-999">
+  <button onclick="toWords()">Convert</button>
+  <div id="out"></div>
+
+  <script>
+    const ones = ["zero","one","two","three","four","five","six","seven","eight","nine","ten",
+      "eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen"];
+    const tens = ["","","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety"];
+    function words(n){
+      if(n<20) return ones[n];
+      if(n<100) return tens[Math.floor(n/10)] + (n%10? "-" + ones[n%10] : "");
+      if(n<1000) return ones[Math.floor(n/100)] + " hundred" + (n%100? " " + words(n%100) : "");
+      return "";
+    }
+    function toWords(){
+      var s = document.getElementById('num').value.trim();
+      if(s === "" || isNaN(s)){ document.getElementById('out').textContent = "not a number"; return; }
+      var n = parseInt(s,10);
+      if(n<0 || n>999){ document.getElementById('out').textContent = "out of range"; return; }
+      document.getElementById('out').textContent = words(n);
+    }
+  </script>
+</body>
+</html>

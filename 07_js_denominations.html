@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Denominations Calculator</title></head>
+<body>
+  <h2>Denominations</h2>
+  <input id="amount" type="number" placeholder="Enter amount" />
+  <button onclick="compute()">Compute</button>
+  <pre id="out"></pre>
+
+  <script>
+    function compute(){
+      var amt = parseInt(document.getElementById('amount').value, 10);
+      if(isNaN(amt) || amt < 0){ document.getElementById('out').textContent = "Enter valid amount"; return; }
+      var den = [100,50,20,10,5,2,1];
+      var res = [];
+      for(var i=0;i<den.length;i++){
+        var cnt = Math.floor(amt/den[i]);
+        if(cnt>0) { res.push(cnt + " - " + den[i] + "s"); amt -= cnt*den[i]; }
+      }
+      document.getElementById('out').textContent = res.join(", ");
+    }
+  </script>
+</body>
+</html>

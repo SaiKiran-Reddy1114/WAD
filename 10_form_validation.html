@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Registration Validation</title></head>
+<body>
+  <h2>Registration (validation)</h2>
+  <form id="reg" onsubmit="return validate()">
+    Name: <input type="text" id="name"><br>
+    Password: <input type="password" id="pwd"><br>
+    Email: <input type="email" id="mail"><br>
+    <input type="submit" value="Register">
+  </form>
+  <div id="msg" style="color:red;"></div>
+
+  <script>
+    function validate(){
+      var name = document.getElementById('name').value.trim();
+      var pwd = document.getElementById('pwd').value;
+      var mail = document.getElementById('mail').value.trim();
+      var msg = [];
+      if(!/^[A-Za-z][A-Za-z0-9]{5,}$/.test(name)) msg.push("Name: start with letter, min 6 alnum chars");
+      if(!/^.{6,}$/.test(pwd)) msg.push("Password: at least 6 characters");
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) msg.push("Invalid email");
+      document.getElementById('msg').textContent = msg.join("; ");
+      return msg.length === 0;
+    }
+  </script>
+</body>
+</html>

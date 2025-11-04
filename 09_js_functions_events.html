@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>JS Functions & Events</title></head>
+<body>
+  <h2>Number Utilities</h2>
+  <input id="n" type="number" value="7">
+  <button onclick="doFactorial()">Factorial</button>
+  <button onclick="doFibonacci()">Fibonacci</button>
+  <button onclick="doPrimes()">Primes</button>
+  <button onclick="doPalindrome()">Palindrome?</button>
+  <pre id="result"></pre>
+
+  <h3>Event demos</h3>
+  <button onclick="openWin()">Open Window</button>
+  <button id="bgBtn">Change Background</button>
+  <select id="month">
+    <option value="0">January</option><option value="1">February</option><!-- etc. -->
+  </select>
+  <div id="cal" style="border:1px solid #ccc; padding:8px; width:200px;"></div>
+  <div onmouseover="this.style.background='#fffae6';" onmouseout="this.style.background='';" style="padding:8px; margin-top:10px;">Mouse over me</div>
+
+  <script>
+    function factorial(n){ return n<=1?1:n*factorial(n-1); }
+    function fibonacci(n){ var a=[0,1]; while(a.length<=n) a.push(a[a.length-1]+a[a.length-2]); return a.slice(1,n+1); }
+    function primesUpTo(n){
+      var sieve = Array(n+1).fill(true); sieve[0]=sieve[1]=false;
+      for(var p=2;p*p<=n;p++) if(sieve[p]) for(var q=p*p;q<=n;q+=p) sieve[q]=false;
+      return sieve.map((v,i)=>v?i:null).filter(x=>x);
+    }
+    function isPalindrome(n){ var s = String(n); return s === s.split('').reverse().join(''); }
+
+    function doFactorial(){ var v=+document.getElementById('n').value; document.getElementById('result').textContent = factorial(v); }
+    function doFibonacci(){ var v=+document.getElementById('n').value; document.getElementById('result').textContent = fibonacci(v).join(', '); }
+    function doPrimes(){ var v=+document.getElementById('n').value; document.getElementById('result').textContent = primesUpTo(v).join(', '); }
+    function doPalindrome(){ var v=document.getElementById('n').value; document.getElementById('result').textContent = isPalindrome(v) ? "Yes" : "No"; }
+
+    function openWin(){ window.open("about:blank","_blank","width=300,height=200").document.write("<p>New window opened</p>"); }
+    document.getElementById('bgBtn').addEventListener('click', function(){ document.body.style.background = '#'+Math.floor(Math.random()*16777215).toString(16); });
+    // simple calendar stub: show month selection
+    document.getElementById('month').addEventListener('change', function(){
+      var m = +this.value; document.getElementById('cal').textContent = "Calendar for month index " + m;
+    });
+  </script>
+</body>
+</html>

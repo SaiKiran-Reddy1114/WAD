@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- Note: <frameset> is obsolete in HTML5 but shown here for academic purpose -->
+<html>
+<head><meta charset="utf-8"><title>Frames and Registration Form</title></head>
+<frameset cols="30%,40%,30%">
+  <frame src="data:text/html,<img src='https://www.aec.edu.in/wp-content/uploads/2019/01/aec-logo.png' alt='img' style='width:100%%'/>" name="leftFrame" noresize>
+  <frame src="data:text/html,<p style='padding:10px'>This is a paragraph displayed in the middle frame.</p>" name="midFrame" noresize>
+  <frame src="data:text/html,<a href='https://www.aec.edu.in/' target='_blank'>Visit AEC</a>" name="rightFrame" noresize>
+  <noframes>
+    <body>
+      <h2>Frames not supported</h2>
+      <p>Fallback content: please use a modern browser.</p>
+    </body>
+  </noframes>
+</frameset>
+</html>
+
+<!-- Registration form as a standalone section (open this file in a browser and scroll up if frames are not supported) -->
+<!-- Save-as separate page registration_form.html if you prefer; included here for convenience -->
+<!-- ...existing code... -->
+
+<!-- Registration form (table layout) -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Registration Form</title></head>
+<body>
+  <h2>Registration Form</h2>
+  <form action="#" method="post">
+    <table cellpadding="6">
+      <tr><td>Name:</td><td><input type="text" name="name" required></td></tr>
+      <tr><td>Password:</td><td><input type="password" name="password" required></td></tr>
+      <tr><td>Age:</td><td><input type="number" name="age" min="1" max="120"></td></tr>
+      <tr><td>DOB:</td><td><input type="date" name="dob"></td></tr>
+      <tr><td>Gender:</td>
+        <td><input type="radio" name="gender" value="M">Male
+            <input type="radio" name="gender" value="F">Female</td></tr>
+      <tr><td>Interests:</td>
+        <td><input type="checkbox" name="int" value="sports">Sports
+            <input type="checkbox" name="int" value="music">Music</td></tr>
+      <tr><td>Country:</td>
+        <td><select name="country">
+            <option>India</option><option>USA</option><option>Other</option>
+          </select></td></tr>
+      <tr><td colspan="2" align="center"><input type="submit" value="Submit"> <input type="reset" value="Reset"></td></tr>
+    </table>
+  </form>
+</body>
+</html>
